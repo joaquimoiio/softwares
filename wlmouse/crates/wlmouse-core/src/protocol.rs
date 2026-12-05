@@ -106,7 +106,12 @@ impl Resposta {
 
     /// A resposta é para este pedido? (o canal não tem número de sequência)
     pub fn casa(&self, p: &Frame) -> bool {
-        self.alvo == p[2] && self.grupo == p[4] && self.cmd == p[5]
+        let eco = self.alvo == p[2] && self.grupo == p[4] && self.cmd == p[5];
+        // o receptor responde algumas gravações (ex.: efeito da luz) com A1 e o cabeçalho
+        // zerado; o site oficial só olha o estado. Vale só para gravação (leitura traz dados).
+        let zerado = self.alvo == 0 && self.len == 0 && self.grupo == 0 && self.cmd == 0;
+        let gravacao = p[5] & 0x80 == 0 && (p[4], p[5]) != (0, 0);
+        eco || (zerado && gravacao && self.estado == estado::OK)
     }
 
     pub fn u8(&self, i: usize) -> u8 {

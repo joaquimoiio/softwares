@@ -208,3 +208,17 @@ fn sessao_desfaz_refaz_backup_e_restaura() {
     assert!(evs.iter().any(|e| e.contains("\"historico\"")));
     s.call(Pedido::Sair).unwrap();
 }
+
+#[test]
+fn luz_do_receptor_com_resposta_zerada() {
+    // o receptor real responde a gravação do efeito com A1 e cabeçalho zerado
+    let (mut d, sim) = aparelho();
+    let rx = Receptor { efeito: 5, brilho: 60, velocidade: 6, cor: "#ffffff".into() };
+    d.gravar_receptor(&rx).unwrap();
+    let lido = d.ler_receptor().unwrap();
+    assert_eq!((lido.efeito, lido.velocidade, lido.cor.as_str(), lido.brilho), (5, 6, "#ffffff", 60));
+    // mesmo com o mouse dormindo, a luz do receptor grava (e um erro dele não vira "mouse dormindo")
+    sim.st.lock().unwrap().dormindo = true;
+    d.gravar_receptor(&Receptor { efeito: 4, ..rx }).unwrap();
+    assert_eq!(d.ler_receptor().unwrap().efeito, 4);
+}

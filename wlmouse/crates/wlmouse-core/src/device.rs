@@ -126,6 +126,8 @@ impl Device {
         }
         match ultimo {
             Some(e) if e > estado::OK => Err(Erro::Recusado(e)),
+            // só o mouse dorme; se o receptor não responde, é outro problema
+            _ if p[2] != crate::protocol::alvo::MOUSE => Err(Erro::Conferencia("o receptor não respondeu".into())),
             _ => Err(Erro::MouseAusente),
         }
     }

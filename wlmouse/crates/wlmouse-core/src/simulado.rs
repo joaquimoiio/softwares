@@ -193,6 +193,10 @@ impl Transport for MouseSimulado {
             }
             None => r[1] = 0,
         }
+        // como o receptor real: gravar o efeito da luz responde A1 com o cabeçalho zerado
+        if f[2] == 1 && f[4] == grupo::LUZ && f[5] == 0x00 && r[1] == estado::OK {
+            r[3..8].fill(0);
+        }
         st.resposta = r;
         Ok(())
     }

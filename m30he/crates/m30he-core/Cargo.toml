@@ -1,0 +1,13 @@
+[package]
+name = "m30he-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Driver em espaço de usuário para o teclado G-COME/Furycube M30 HE (19f5:fb28)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+chrono.workspace = true

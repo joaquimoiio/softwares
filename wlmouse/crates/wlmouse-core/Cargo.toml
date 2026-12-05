@@ -1,0 +1,13 @@
+[package]
+name = "wlmouse-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Driver em espaço de usuário para o mouse WLMOUSE Beast Max (receptor 36a7:a880)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+chrono.workspace = true

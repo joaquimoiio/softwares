@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#151514"/>
+  <g transform="translate(256 256) scale(.78)" fill="none" stroke="#F5C400" stroke-linejoin="round" stroke-linecap="round">
+    <!-- corpo, visto de cima -->
+    <path d="M-92 -170 C-92 -214 -52 -232 0 -232 C52 -232 92 -214 92 -170 L106 70 C108 168 62 222 0 222 C-62 222 -108 168 -106 70 Z" stroke-width="26"/>
+    <!-- divisão dos botões e roda -->
+    <path d="M0 -232 L0 -150" stroke-width="22"/>
+    <rect x="-16" y="-178" width="32" height="64" rx="16" stroke-width="18"/>
+    <!-- treliça -->
+    <path d="M-98 -70 L0 10 L98 -70 M-104 70 L0 140 L104 70 M0 10 L0 140" stroke-width="16" opacity=".5"/>
+  </g>
+</svg>

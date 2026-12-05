@@ -1,0 +1,6 @@
+target/
+node_modules/
+app/ui/dist/
+__pycache__/
+# fotos da WLMOUSE: baixadas por scripts/baixar-imagens.sh, não são nossas
+app/ui/public/oficial/

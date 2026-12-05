@@ -1,0 +1,3 @@
+[build]
+# os dois projetos compartilham a mesma pasta de compilação (Tauri só compila uma vez)
+target-dir = "target"

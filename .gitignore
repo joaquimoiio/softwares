@@ -1,0 +1,18 @@
+# compilação (pasta compartilhada pelos projetos)
+target/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# fotos dos fabricantes: baixadas localmente, não são nossas
+wlmouse/app/ui/public/oficial/
+
+# configurações locais
+.env
+.env.*
+*.local
+.claude/
+
+# arquivo copiado do site da Furycube (pesquisa local, não é nosso)
+m30he/pesquisa/layout-K10-oficial.json

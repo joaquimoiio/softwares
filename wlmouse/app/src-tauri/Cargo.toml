@@ -1,0 +1,25 @@
+[package]
+name = "wlmouse-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wlmouse-app"
+path = "src/main.rs"
+
+[features]
+# sem isto o Tauri procura a interface no servidor de desenvolvimento (localhost:5173)
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+wlmouse-core = { path = "../../crates/wlmouse-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }

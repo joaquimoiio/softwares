@@ -1,0 +1,14 @@
+[package]
+name = "m30he-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "m30he"
+path = "src/main.rs"
+
+[dependencies]
+m30he-core = { path = "../m30he-core" }
+serde_json.workspace = true
+clap.workspace = true

@@ -13,7 +13,7 @@ use wlmouse_core::simulado::MouseSimulado;
 use wlmouse_core::transport::{self, Ligacao};
 
 #[derive(Parser)]
-#[command(name = "wlmouse", version, about = "Configura o mouse WLMOUSE Beast Max (receptor 8K, receptor 1K ou cabo)")]
+#[command(name = "wlmouse", version, about = "Configura o mouse WLMOUSE Beast Max (receptor 4K/8K, receptor 1K ou cabo)")]
 struct Cli {
     /// usa um mouse simulado em vez do de verdade
     #[arg(long, global = true)]

@@ -40,9 +40,9 @@
 
 {#if !tem8k}
   <div class="aviso">
-    <h3>A luz fica no receptor 8K</h3>
+    <h3>A luz fica no receptor 4K/8K</h3>
     <p class="dim">
-      Agora o mouse está ligado {app.info?.ligacao === "cabo" ? "pelo cabo" : "pelo receptor 1K"}, que não tem luz. Conecte o receptor 8K
+      Agora o mouse está ligado {app.info?.ligacao === "cabo" ? "pelo cabo" : app.info?.ligacao === "receptor_1k" ? "pelo receptor 1K" : "por um receptor desconhecido"}, que não tem luz. Conecte o receptor 4K/8K
       para mudar a cor dele.
     </p>
   </div>
@@ -53,7 +53,7 @@
     <figure class="previa" style:--cor={cor} style:--periodo="{periodo}s" style:--op={opacidade}>
       <div class="brilho" class:apagado={r.efeito === 0} class:respira={r.efeito === 5}></div>
       {#if foto}
-        <img src={foto} alt="Receptor 8K" />
+        <img src={foto} alt="Receptor 4K/8K" />
       {:else}
         <svg viewBox="0 0 200 120" width="220" aria-hidden="true">
           <rect x="30" y="34" width="140" height="52" rx="10" fill="var(--ink)" />

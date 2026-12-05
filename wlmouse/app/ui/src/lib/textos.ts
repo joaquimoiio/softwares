@@ -12,6 +12,6 @@ export const AJUDA: Record<string, string> = {
   turbo: "Trava o sensor em 20 mil quadros por segundo, o máximo. Menos atraso, mais consumo. Só funciona com o modo de alta velocidade ligado.",
   ripple: "Filtra o tremido do sensor em DPI muito alto. Pode deixar o movimento levemente mais 'mole'.",
   snap: "Endireita movimentos quase retos. Ajuda a desenhar linhas; atrapalha a mira em jogos.",
-  combinacao: "Atalhos de fábrica feitos apertando botões juntos no mouse, como parear o receptor de novo ou trocar entre 1K e 8K. Desligado, esses atalhos não fazem nada — evita trocar algo sem querer.",
+  combinacao: "Atalhos de fábrica feitos apertando botões juntos no mouse, como parear o receptor de novo ou trocar o polling. Desligado, esses atalhos não fazem nada — evita trocar algo sem querer.",
   dpi_xy: "Permite um DPI diferente na horizontal e na vertical.",
 };

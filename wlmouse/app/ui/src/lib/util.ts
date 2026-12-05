@@ -1,7 +1,7 @@
 import type { Estagio, Ligacao } from "./types";
 
 export const NOMES_LIGACAO: Record<Ligacao, string> = {
-  receptor_8k: "sem fio · receptor 8K",
+  receptor_8k: "sem fio · receptor 4K/8K",
   receptor_1k: "sem fio · receptor 1K",
   cabo: "no cabo",
   outro: "USB",

@@ -621,7 +621,7 @@ impl Worker {
             Pedido::GravarReceptor(rx) => {
                 self.pronto()?;
                 if self.info.as_ref().map(|i| i.ligacao) != Some(Ligacao::Receptor8k) {
-                    return Err("A luz só existe no receptor 8K.".into());
+                    return Err("A luz só existe no receptor 4K/8K.".into());
                 }
                 if ![0u8, 4, 5].contains(&rx.efeito) {
                     return Err("efeito inválido".into());

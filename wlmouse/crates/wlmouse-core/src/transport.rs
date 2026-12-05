@@ -72,7 +72,10 @@ impl Transport for Hidraw {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Ligacao {
+    /// receptor de luz (36a7:a880), o mesmo código para 4K e 8K
+    #[serde(rename = "receptor_8k")]
     Receptor8k,
+    #[serde(rename = "receptor_1k")]
     Receptor1k,
     Cabo,
     Outro,
@@ -92,7 +95,7 @@ impl Ligacao {
     }
     pub fn nome(self) -> &'static str {
         match self {
-            Ligacao::Receptor8k => "receptor 8K",
+            Ligacao::Receptor8k => "receptor 4K/8K",
             Ligacao::Receptor1k => "receptor 1K",
             Ligacao::Cabo => "cabo USB",
             Ligacao::Outro => "USB",
@@ -179,6 +182,14 @@ pub fn canal_de_comando(desc: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn nome_da_ligacao_para_a_interface() {
+        // app/ui/src/lib/types.ts espera exatamente estes textos
+        for (l, t) in [(Ligacao::Receptor8k, "receptor_8k"), (Ligacao::Receptor1k, "receptor_1k"), (Ligacao::Cabo, "cabo"), (Ligacao::Outro, "outro")] {
+            assert_eq!(serde_json::to_value(l).unwrap(), t);
+        }
+    }
+
     use super::*;
 
     #[test]

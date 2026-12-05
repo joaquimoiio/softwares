@@ -188,7 +188,7 @@ fn run(cli: Cli) -> Result<(), String> {
                 println!("Mouse: não responde (dormindo ou desligado). Mexa nele ou use `wlmouse esperar`.");
                 return Ok(());
             };
-            println!("Mouse: firmware {fw}{}", v.eid.map(|x| format!(" · variante {x:#06x}")).unwrap_or_default());
+            println!("Mouse: firmware {fw}{}", v.eid.filter(|&x| x != 0).map(|x| format!(" · variante {x:#06x}")).unwrap_or_default());
             if let Ok((n, c)) = d.bateria() {
                 println!("Bateria: {n}%{}", if c { " (carregando)" } else { "" });
             }
@@ -196,6 +196,7 @@ fn run(cli: Cli) -> Result<(), String> {
             for p in 0..PERFIS {
                 let perfil = d.ler_perfil(p).map_err(e)?;
                 let nome = d.nome_perfil(p).unwrap_or_default();
+                let nome = if nome == format!("Profile {}", p + 1) { String::new() } else { nome };
                 println!(
                     "{} Perfil {}{}: {}",
                     if p == ativo { "▶" } else { " " },

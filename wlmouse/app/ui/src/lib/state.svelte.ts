@@ -41,7 +41,9 @@ export function perfil(): Perfil | null {
 }
 
 export function nomePerfil(i: number): string {
-  return app.nomes[i]?.trim() || `Perfil ${i + 1}`;
+  const n = app.nomes[i]?.trim() ?? "";
+  // "Profile N" é o nome que o mouse usa quando não tem nome
+  return !n || /^Profile \d$/.test(n) ? `Perfil ${i + 1}` : n;
 }
 
 export async function gravarNome(p: number, nome: string) {

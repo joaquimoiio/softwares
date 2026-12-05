@@ -92,7 +92,11 @@ impl Device {
     pub fn eid(&mut self) -> Res<u16> {
         let r = self.troca(m(grupo::SISTEMA, 0x82), 2, &[])?;
         let (lo, hi) = (r.u8(0), r.u8(1));
-        Ok(if hi == 0 || hi == 0xFF { lo as u16 } else { (hi as u16) << 8 | lo as u16 })
+        Ok(match (lo, hi) {
+            (0xFF, 0xFF) | (0, 0) => 0, // sem variante gravada
+            (_, 0 | 0xFF) => lo as u16,
+            _ => (hi as u16) << 8 | lo as u16,
+        })
     }
 
     /// (nível %, carregando)
@@ -115,11 +119,18 @@ impl Device {
     pub fn nome_perfil(&mut self, p: usize) -> Res<String> {
         let r = self.troca(m(grupo::SISTEMA, 0x8E), 0x3A, &[p as u8 + 1])?;
         let n = (r.u8(1) as usize).min(r.dados.len().saturating_sub(2));
-        Ok(macros::nome_texto(&r.dados[2..2 + n]))
+        let b = &r.dados[2..2 + n];
+        // o nome de fábrica vem em UTF-16 ("P\0r\0o…"); o site oficial trata nome com \0 como vazio
+        if b.contains(&0) {
+            return Ok(String::new());
+        }
+        Ok(macros::nome_texto(b))
     }
 
     pub fn gravar_nome_perfil(&mut self, p: usize, nome: &str) -> Res<()> {
-        let b = macros::nome_bytes(nome, 25);
+        // como o site oficial: nome vazio vira "Profile N"
+        let nome = if nome.trim().is_empty() { format!("Profile {}", p + 1) } else { nome.trim().to_string() };
+        let b = macros::nome_bytes(&nome, 25);
         let mut d = vec![p as u8 + 1, b.len() as u8];
         d.extend(&b);
         self.troca(m(grupo::SISTEMA, 0x0E), b.len() as u8 + 2, &d)?;
